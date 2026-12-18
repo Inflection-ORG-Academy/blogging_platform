@@ -7,11 +7,13 @@ import AdminDashboardPage from "../pages/Admin/DashboardPage";
 import HomePage from "../pages/HomePage";
 import AdminBlogsPage from "../pages/Admin/AdminBlogsPage";
 import AdminBlogDetailsPage from "../pages/Admin/AdminBlogDetailsPage";
+import ProtectedRoute from "../components/ProtectedRoute";
+import PublicLayout from "../layout/PublicLayout";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    // element: <PublicLayout />,
+    element: <PublicLayout />,
     children: [
       {
         index: true,
@@ -37,7 +39,7 @@ export const router = createBrowserRouter([
   },
   {
     path: "/admin",
-    // element: <ProtectedRoute allowedRoles={['admin', 'author']} />,
+    element: <ProtectedRoute allowedRoles={["admin", "author"]} />,
     children: [
       {
         // element: <AdminLayout />,
